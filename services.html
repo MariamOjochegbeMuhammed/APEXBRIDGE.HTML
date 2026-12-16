@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our Services - ApexBridge Consulting Group offers comprehensive business consultancy services including strategy, finance, HR, project management, digital transformation and research.">
+    <title>Our Services - ApexBridge Consulting Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .services-hero {
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .services-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .service-detail-section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #E8ECEF;
+        }
+
+        .service-detail-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .service-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .service-detail-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .service-detail-content p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .service-offerings {
+            background: var(--bg-light-grey);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .service-offerings h4 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .service-offerings ul {
+            list-style: none;
+        }
+
+        .service-offerings li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .service-offerings li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .service-cta {
+            display: inline-block;
+            margin-top: 1.5rem;
+        }
+
+        .service-icon-large {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .service-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-hero {
+                padding: 4rem 0;
+            }
+
+            .service-detail-section {
+                padding: 2.5rem 0;
+            }
+
+            .service-detail-content h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><img src="assets/images/image-59e16880136442aa.png" alt="ApexBridge Logo" class="logo-image"></div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link active">Services</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="team.html" class="nav-link">Our Team</a>
+                    <a href="insights.html" class="nav-link">Insights</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+                
+                <div class="cta-button">
+                    <a href="contact.html#consultation" class="btn btn-primary">Request a Consultation</a>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="team.html" class="mobile-nav-link">Our Team</a>
+        <a href="insights.html" class="mobile-nav-link">Insights</a>
+        <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+        <a href="contact.html#consultation" class="btn btn-primary" style="margin-top: 1rem;">Request a Consultation</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="services-hero">
+        <div class="container">
+            <h1>Our Professional Services</h1>
+            <p>Comprehensive solutions designed to help your business thrive</p>
+        </div>
+    </section>
+
+    <!-- Services Content -->
+    <section style="padding: 0;">
+        <div class="container">
+            <!-- Business Strategy Service -->
+            <div class="service-detail-section" id="strategy">
+                <div class="service-detail-grid">
+                    <div>
+                        <div class="service-icon-large">🎯</div>
+                        <h3>Business Strategy and Advisory</h3>
+                        <p>We help businesses develop effective strategies, identify growth opportunities, improve decision-making and achieve their long-term objectives through comprehensive analysis and strategic planning.</p>
+                        
+                        <div class="service-offerings">
+                            <h4>Service Offerings</h4>
+                            <ul>
+                                <li>Business strategy development</li>
+                                <li>Corporate planning and goal setting</li>
+                                <li>Business performance assessment</li>
+                                <li>Growth strategy formulation</li>
+                                <li>Organisational advisory</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="contact.html#consultation" class="btn btn-primary service-cta">Request Consultation</a>
+                    </div>
+                    <div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23F4F6F8' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23687385' text-anchor='middle' dominant-baseline='middle'%3EStrategic Planning Session%3C/text%3E%3C/svg%3E" alt="Business Strategy" style="width: 100%; border-radius: 12px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Consultancy Service -->
+            <div class="service-detail-section" id="financial">
+                <div class="service-detail-grid">
+                    <div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23F4F6F8' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23687385' text-anchor='middle' dominant-baseline='middle'%3EFinancial Analysis%3C/text%3E%3C/svg%3E" alt="Financial Consultancy" style="width: 100%; border-radius: 12px;">
+                    </div>
+                    <div>
+                        <div class="service-icon-large">💰</div>
+                        <h3>Financial Consultancy</h3>
+                        <p>We provide comprehensive financial planning, budgeting, business financial analysis, investment advisory and risk management solutions tailored to your organisation's needs.</p>
+                        
+                        <div class="service-offerings">
+                            <h4>Service Offerings</h4>
+                            <ul>
+                                <li>Financial planning and forecasting</li>
+                                <li>Budget development and management</li>
+                                <li>Financial analysis and reporting</li>
+                                <li>Investment advisory</li>
+                                <li>Financial risk assessment</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="contact.html#consultation" class="btn btn-primary service-cta">Request Consultation</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HR Management Service -->
+            <div class="service-detail-section" id="hr">
+                <div class="service-detail-grid">
+                    <div>
+                        <div class="service-icon-large">👥</div>
+                        <h3>Human Resource Management</h3>
+                        <p>We assist organisations with recruitment support, workforce planning, employee development, performance management and organisational restructuring to build effective teams.</p>
+                        
+                        <div class="service-offerings">
+                            <h4>Service Offerings</h4>
+                            <ul>
+                                <li>Recruitment support and planning</li>
+                                <li>Workforce planning</li>
+                                <li>Employee development programs</li>
+                                <li>Performance management systems</li>
+                                <li>Organisational restructuring</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="contact.html#consultation" class="btn btn-primary service-cta">Request Consultation</a>
+                    </div>
+                    <div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23F4F6F8' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23687385' text-anchor='middle' dominant-baseline='middle'%3ETeam Development%3C/text%3E%3C/svg%3E" alt="HR Management" style="width: 100%; border-radius: 12px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Management Service -->
+            <div class="service-detail-section" id="project">
+                <div class="service-detail-grid">
+                    <div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23F4F6F8' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23687385' text-anchor='middle' dominant-baseline='middle'%3EProject Management%3C/text%3E%3C/svg%3E" alt="Project Management" style="width: 100%; border-radius: 12px;">
+                    </div>
+                    <div>
+                        <div class="service-icon-large">📋</div>
+                        <h3>Project Management Consultancy</h3>
+                        <p>We support organisations in project planning, implementation, monitoring, evaluation and resource management to ensure successful project delivery and optimal outcomes.</p>
+                        
+                        <div class="service-offerings">
+                            <h4>Service Offerings</h4>
+                            <ul>
+                                <li>Project planning and scoping</li>
+                                <li>Project implementation support</li>
+                                <li>Monitoring and evaluation</li>
+                                <li>Resource management</li>
+                                <li>Project performance assessment</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="contact.html#consultation" class="btn btn-primary service-cta">Request Consultation</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Transformation Service -->
+            <div class="service-detail-section" id="digital">
+                <div class="service-detail-grid">
+                    <div>
+                        <div class="service-icon-large">🚀</div>
+                        <h3>Digital Transformation</h3>
+                        <p>We help businesses embrace modern technologies, streamline business processes and improve productivity through digital solutions and comprehensive transformation strategies.</p>
+                        
+                        <div class="service-offerings">
+                            <h4>Service Offerings</h4>
+                            <ul>
+                                <li>Digital strategy development</li>
+                                <li>Business process automation</li>
+                                <li>Technology adoption</li>
+                                <li>Digital workflow improvement</li>
+                                <li>Productivity optimisation</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="contact.html#consultation" class="btn btn-primary service-cta">Request Consultation</a>
+                    </div>
+                    <div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23F4F6F8' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23687385' text-anchor='middle' dominant-baseline='middle'%3EDigital Solutions%3C/text%3E%3C/svg%3E" alt="Digital Transformation" style="width: 100%; border-radius: 12px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Service -->
+            <div class="service-detail-section" id="research">
+                <div class="service-detail-grid">
+                    <div>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%23F4F6F8' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23687385' text-anchor='middle' dominant-baseline='middle'%3EMarket Research%3C/text%3E%3C/svg%3E" alt="Research and Development" style="width: 100%; border-radius: 12px;">
+                    </div>
+                    <div>
+                        <div class="service-icon-large">🔬</div>
+                        <h3>Research and Business Development</h3>
+                        <p>We conduct market research, feasibility studies, business assessments and strategic development planning to help you make informed business decisions and seize opportunities.</p>
+                        
+                        <div class="service-offerings">
+                            <h4>Service Offerings</h4>
+                            <ul>
+                                <li>Market research</li>
+                                <li>Feasibility studies</li>
+                                <li>Business assessments</li>
+                                <li>Market entry strategy</li>
+                                <li>Business development planning</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="contact.html#consultation" class="btn btn-primary service-cta">Request Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ApexBridge Consulting Group</h4>
+                    <p>Empowering businesses. Building possibilities.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                        <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#strategy">Business Strategy</a></li>
+                        <li><a href="services.html#financial">Financial Consultancy</a></li>
+                        <li><a href="services.html#hr">Human Resources</a></li>
+                        <li><a href="services.html#digital">Digital Transformation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Suite 204, Meridian Business Centre<br>Central Business District<br>Abuja, Nigeria</p>
+                    <p><strong>Tel:</strong> +234 800 000 0000<br><strong>Email:</strong> info@apexbridge.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ApexBridge Consulting Group. All rights reserved.</p>
+                <p><small>This website is a professional demonstration. All company information and content are fictional for portfolio purposes.</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/234800000000?text=Hello%20ApexBridge%2C%20I%20would%20like%20to%20request%20a%20consultation" class="whatsapp-button" target="_blank" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.782 1.14l-.046.028-4.774.794.404 4.776.022.045a9.864 9.864 0 001.476 3.635 9.774 9.774 0 003.736 2.491c1.368.615 2.846.75 4.248.317l.046-.013 4.802-.798-.397-4.779-.025-.045a9.93 9.93 0 00-.95-3.517 9.867 9.867 0 00-3.735-3.476c-1.369-.687-2.823-.922-4.377-.627z"></path>
+        </svg>
+    </a>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+

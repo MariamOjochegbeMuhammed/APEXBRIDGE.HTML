@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Insights and Articles - ApexBridge Consulting Group shares expert insights on business strategy, management, and organizational transformation.">
+    <title>Insights & Articles - ApexBridge Consulting Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .insights-hero {
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .insights-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(16, 42, 67, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(16, 42, 67, 0.15);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #F4F6F8, #E8ECEF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: -1.5rem 1.5rem 1rem;
+            width: fit-content;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-date {
+            color: var(--text-grey);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .blog-excerpt {
+            color: var(--text-grey);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .read-more {
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--accent-gold);
+        }
+
+        .featured-article {
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            margin: 2rem 0 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .featured-content h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .featured-content p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-btn {
+            display: inline-block;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .blog-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--primary-dark);
+            background: white;
+            color: var(--primary-dark);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-tag:hover,
+        .filter-tag.active {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .subscribe-box {
+            background: var(--bg-light-grey);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .subscribe-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .subscribe-box p {
+            color: var(--text-grey);
+            margin-bottom: 1.5rem;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .subscribe-form input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--primary-dark);
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .subscribe-form button {
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-gold);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .subscribe-form button:hover {
+            background: #B8933E;
+        }
+
+        @media (max-width: 768px) {
+            .insights-hero {
+                padding: 4rem 0;
+            }
+
+            .featured-article {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+            }
+
+            .subscribe-form input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><img src="assets/images/image-59e16880136442aa.png" alt="ApexBridge Logo" class="logo-image"></div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="team.html" class="nav-link">Our Team</a>
+                    <a href="insights.html" class="nav-link active">Insights</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+                
+                <div class="cta-button">
+                    <a href="contact.html#consultation" class="btn btn-primary">Request a Consultation</a>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="team.html" class="mobile-nav-link">Our Team</a>
+        <a href="insights.html" class="mobile-nav-link">Insights</a>
+        <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+        <a href="contact.html#consultation" class="btn btn-primary" style="margin-top: 1rem;">Request a Consultation</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="insights-hero">
+        <div class="container">
+            <h1>Insights & Articles</h1>
+            <p>Expert perspectives on business strategy, management, and organizational transformation</p>
+        </div>
+    </section>
+
+    <!-- Featured Article -->
+    <section>
+        <div class="container">
+            <div class="featured-article">
+                <div class="featured-content">
+                    <span style="color: var(--accent-gold); font-weight: 600;">Featured Article</span>
+                    <h2>The Future of Digital Transformation in African Businesses</h2>
+                    <p>Explore how African organizations are leveraging digital technologies to drive innovation, improve efficiency, and create competitive advantages in an increasingly digital marketplace.</p>
+                    <a href="#" class="btn btn-gold featured-btn">Read Article</a>
+                </div>
+        <div class="featured-image">
+            <img src="assets/images/image-db79067158f61a23.png" alt="Business team meeting" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+        </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Filter -->
+    <section>
+        <div class="container">
+            <div class="blog-filter">
+                <button class="filter-tag active" data-filter="all">All Articles</button>
+                <button class="filter-tag" data-filter="strategy">Strategy</button>
+                <button class="filter-tag" data-filter="operations">Operations</button>
+                <button class="filter-tag" data-filter="leadership">Leadership</button>
+                <button class="filter-tag" data-filter="innovation">Innovation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section>
+        <div class="container">
+            <div class="blog-grid">
+                <!-- Article 1 -->
+                <div class="blog-card" data-category="strategy">
+                    <div class="blog-image">📊</div>
+                    <span class="blog-category">Strategy</span>
+                    <div class="blog-content">
+                        <div class="blog-date">Published: January 15, 2026</div>
+                        <h3>Building Resilience: Strategic Planning for Economic Uncertainty</h3>
+                        <p class="blog-excerpt">In today's volatile economic landscape, organizations must develop robust strategies that can withstand uncertainty. Learn how to build organizational resilience through proactive planning and scenario analysis.</p>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="blog-card" data-category="leadership">
+                    <div class="blog-image">👥</div>
+                    <span class="blog-category">Leadership</span>
+                    <div class="blog-content">
+                        <div class="blog-date">Published: January 10, 2026</div>
+                        <h3>Developing Tomorrow's Leaders: Strategies for Talent Development</h3>
+                        <p class="blog-excerpt">Discover effective approaches to identifying, nurturing, and developing high-potential employees into future organizational leaders. Build a sustainable leadership pipeline.</p>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="blog-card" data-category="operations">
+                    <div class="blog-image">⚙️</div>
+                    <span class="blog-category">Operations</span>
+                    <div class="blog-content">
+                        <div class="blog-date">Published: January 5, 2026</div>
+                        <h3>Lean Operations: Eliminating Waste and Maximizing Value</h3>
+                        <p class="blog-excerpt">Explore lean principles and practical methodologies to streamline operations, reduce waste, and improve overall efficiency across your organization while maintaining quality standards.</p>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="blog-card" data-category="innovation">
+                    <div class="blog-image">💡</div>
+                    <span class="blog-category">Innovation</span>
+                    <div class="blog-content">
+                        <div class="blog-date">Published: December 28, 2025</div>
+                        <h3>Fostering a Culture of Innovation in Your Organization</h3>
+                        <p class="blog-excerpt">Learn how to create an organizational environment that encourages creative thinking, calculated risk-taking, and continuous improvement through structured innovation programs.</p>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </div>
+
+                <!-- Article 5 -->
+                <div class="blog-card" data-category="strategy">
+                    <div class="blog-image">🎯</div>
+                    <span class="blog-category">Strategy</span>
+                    <div class="blog-content">
+                        <div class="blog-date">Published: December 20, 2025</div>
+                        <h3>Market Expansion Strategies for Growth-Oriented Businesses</h3>
+                        <p class="blog-excerpt">Understand key considerations for successful market expansion, including market research, competitive analysis, and strategic entry strategies for new geographic or product markets.</p>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </div>
+
+                <!-- Article 6 -->
+                <div class="blog-card" data-category="leadership">
+                    <div class="blog-image">🏆</div>
+                    <span class="blog-category">Leadership</span>
+                    <div class="blog-content">
+                        <div class="blog-date">Published: December 15, 2025</div>
+                        <h3>Change Management Excellence: Leading Transformation Initiatives</h3>
+                        <p class="blog-excerpt">Master the art of leading organizational change by understanding resistance patterns, communication strategies, and change management frameworks that ensure successful transformation outcomes.</p>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section>
+        <div class="container">
+            <div class="subscribe-box">
+                <h3>Stay Updated with Our Latest Insights</h3>
+                <p>Subscribe to our newsletter to receive expert articles, industry trends, and business insights delivered directly to your inbox.</p>
+                <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ApexBridge Consulting Group</h4>
+                    <p>Empowering businesses. Building possibilities.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                        <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#strategy">Business Strategy</a></li>
+                        <li><a href="services.html#financial">Financial Consultancy</a></li>
+                        <li><a href="services.html#hr">Human Resources</a></li>
+                        <li><a href="services.html#digital">Digital Transformation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Suite 204, Meridian Business Centre<br>Central Business District<br>Abuja, Nigeria</p>
+                    <p><strong>Tel:</strong> +234 800 000 0000<br><strong>Email:</strong> info@apexbridge.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ApexBridge Consulting Group. All rights reserved.</p>
+                <p><small>This website is a professional demonstration. All company information and content are fictional for portfolio purposes.</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/234800000000?text=Hello%20ApexBridge%2C%20I%20would%20like%20to%20request%20a%20consultation" class="whatsapp-button" target="_blank" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.782 1.14l-.046.028-4.774.794.404 4.776.022.045a9.864 9.864 0 001.476 3.635 9.774 9.774 0 003.736 2.491c1.368.615 2.846.75 4.248.317l.046-.013 4.802-.798-.397-4.779-.025-.045a9.93 9.93 0 00-.95-3.517 9.867 9.867 0 00-3.735-3.476c-1.369-.687-2.823-.922-4.377-.627z"></path>
+        </svg>
+    </a>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Filter articles by category
+        const filterTags = document.querySelectorAll('.filter-tag');
+        const blogCards = document.querySelectorAll('.blog-card');
+
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                filterTags.forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+                
+                const filter = tag.dataset.filter;
+                blogCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Handle newsletter subscription
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            alert('Thank you for subscribing! We will send insights to ' + email);
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
+

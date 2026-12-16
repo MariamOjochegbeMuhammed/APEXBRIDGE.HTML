@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects and Case Studies - ApexBridge Consulting Group showcases successful projects and business transformation case studies.">
+    <title>Our Projects - ApexBridge Consulting Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .projects-hero {
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .projects-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--primary-dark);
+            background: white;
+            color: var(--primary-dark);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(16, 42, 67, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(16, 42, 67, 0.15);
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #F4F6F8, #E8ECEF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #687385;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-gold);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .project-client {
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: var(--text-grey);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-results {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .result-item {
+            background: var(--bg-light-grey);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .project-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideInDown 0.3s ease;
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-dark);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .projects-hero {
+                padding: 4rem 0;
+            }
+
+            .filter-buttons {
+                margin: 2rem 0;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20% auto;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><img src="assets/images/image-59e16880136442aa.png" alt="ApexBridge Logo" class="logo-image"></div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="projects.html" class="nav-link active">Projects</a>
+                    <a href="team.html" class="nav-link">Our Team</a>
+                    <a href="insights.html" class="nav-link">Insights</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+                
+                <div class="cta-button">
+                    <a href="contact.html#consultation" class="btn btn-primary">Request a Consultation</a>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="team.html" class="mobile-nav-link">Our Team</a>
+        <a href="insights.html" class="mobile-nav-link">Insights</a>
+        <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+        <a href="contact.html#consultation" class="btn btn-primary" style="margin-top: 1rem;">Request a Consultation</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="projects-hero">
+        <div class="container">
+            <h1>Our Projects and Case Studies</h1>
+            <p>Transforming businesses through strategic consulting and successful execution</p>
+        </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <section style="padding: 2rem 0;">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="strategy">Strategy</button>
+                <button class="filter-btn" data-filter="financial">Financial</button>
+                <button class="filter-btn" data-filter="operations">Operations</button>
+                <button class="filter-btn" data-filter="digital">Digital</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section>
+        <div class="container">
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card" data-category="strategy">
+                    <div class="project-image">
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <rect fill="#C6A15B" x="10" y="10" width="30" height="30"/>
+                            <rect fill="#1F4E79" x="60" y="10" width="30" height="30"/>
+                            <rect fill="#102A43" x="10" y="60" width="30" height="30"/>
+                            <rect fill="#F4F6F8" x="60" y="60" width="30" height="30"/>
+                        </svg>
+                        <span class="project-category">Strategy</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-client">Tech Solutions Inc.</div>
+                        <h3>Market Expansion Strategy</h3>
+                        <p class="project-description">Developed comprehensive go-to-market strategy for West African expansion for a leading software company.</p>
+                        <div class="project-results">
+                            <span class="result-item">3 Markets</span>
+                            <span class="result-item">40% Growth</span>
+                        </div>
+                        <a href="#" class="project-link view-project" data-project="project1">View Case Study →</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" data-category="financial">
+                    <div class="project-image">
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <path d="M20 70 L50 20 L80 50" stroke="#C6A15B" stroke-width="3" fill="none"/>
+                            <circle cx="50" cy="20" r="4" fill="#C6A15B"/>
+                            <circle cx="80" cy="50" r="4" fill="#C6A15B"/>
+                        </svg>
+                        <span class="project-category">Financial</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-client">African Agriculture Group</div>
+                        <h3>Financial Restructuring</h3>
+                        <p class="project-description">Implemented comprehensive financial restructuring and cost optimization program resulting in improved profitability.</p>
+                        <div class="project-results">
+                            <span class="result-item">25% Savings</span>
+                            <span class="result-item">12 Months</span>
+                        </div>
+                        <a href="#" class="project-link view-project" data-project="project2">View Case Study →</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" data-category="operations">
+                    <div class="project-image">
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <rect fill="#1F4E79" x="20" y="30" width="20" height="40"/>
+                            <rect fill="#102A43" x="50" y="20" width="20" height="50"/>
+                            <rect fill="#C6A15B" x="80" y="40" width="20" height="30"/>
+                        </svg>
+                        <span class="project-category">Operations</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-client">Nigeria Manufacturing Corp</div>
+                        <h3>Operations Optimization</h3>
+                        <p class="project-description">Optimized manufacturing processes and supply chain leading to 35% improvement in operational efficiency.</p>
+                        <div class="project-results">
+                            <span class="result-item">35% Efficiency</span>
+                            <span class="result-item">$2.5M Saved</span>
+                        </div>
+                        <a href="#" class="project-link view-project" data-project="project3">View Case Study →</a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card" data-category="digital">
+                    <div class="project-image">
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <rect fill="#102A43" x="15" y="15" width="70" height="70" rx="5"/>
+                            <circle cx="30" cy="35" r="3" fill="#C6A15B"/>
+                            <circle cx="50" cy="35" r="3" fill="#C6A15B"/>
+                            <circle cx="70" cy="35" r="3" fill="#C6A15B"/>
+                            <line x1="30" y1="50" x2="70" y2="50" stroke="#C6A15B" stroke-width="2"/>
+                        </svg>
+                        <span class="project-category">Digital</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-client">Fintech Innovations Ltd</div>
+                        <h3>Digital Transformation</h3>
+                        <p class="project-description">Led digital transformation initiative introducing automation and modern tools across all business functions.</p>
+                        <div class="project-results">
+                            <span class="result-item">70% Automation</span>
+                            <span class="result-item">Faster Delivery</span>
+                        </div>
+                        <a href="#" class="project-link view-project" data-project="project4">View Case Study →</a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card" data-category="strategy">
+                    <div class="project-image">
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <polygon points="50,20 80,80 20,80" fill="#C6A15B" opacity="0.8"/>
+                            <polygon points="50,35 70,70 30,70" fill="#1F4E79"/>
+                        </svg>
+                        <span class="project-category">Strategy</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-client">Energy Sector Initiative</div>
+                        <h3>Business Model Innovation</h3>
+                        <p class="project-description">Developed innovative business model and growth strategy for renewable energy sector participation and market positioning.</p>
+                        <div class="project-results">
+                            <span class="result-item">$50M Pipeline</span>
+                            <span class="result-item">3 New Lines</span>
+                        </div>
+                        <a href="#" class="project-link view-project" data-project="project5">View Case Study →</a>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card" data-category="operations">
+                    <div class="project-image">
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <circle cx="50" cy="50" r="25" fill="#102A43"/>
+                            <circle cx="50" cy="50" r="15" fill="#C6A15B"/>
+                            <circle cx="50" cy="50" r="5" fill="#102A43"/>
+                        </svg>
+                        <span class="project-category">Operations</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-client">Healthcare Network</div>
+                        <h3>Governance and Compliance</h3>
+                        <p class="project-description">Established robust governance framework and compliance systems across multi-facility healthcare network operations.</p>
+                        <div class="project-results">
+                            <span class="result-item">100% Compliance</span>
+                            <span class="result-item">8 Locations</span>
+                        </div>
+                        <a href="#" class="project-link view-project" data-project="project6">View Case Study →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modals -->
+    <div id="project1" class="project-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Market Expansion Strategy - Tech Solutions Inc.</h2>
+            <p><strong>Sector:</strong> Software & Technology</p>
+            <p><strong>Duration:</strong> 6 months</p>
+            <p><strong>Objective:</strong> Develop and execute market expansion strategy for three West African countries.</p>
+            
+            <h3>Challenge</h3>
+            <p>Tech Solutions Inc. sought to expand into West African markets but lacked comprehensive understanding of regional market dynamics, competitive landscape, and optimal entry strategies.</p>
+            
+            <h3>Our Approach</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li>Conducted in-depth market research across target countries</li>
+                <li>Analyzed competitive positioning and market opportunities</li>
+                <li>Developed tailored go-to-market strategy for each market</li>
+                <li>Created implementation roadmap with clear milestones</li>
+                <li>Provided ongoing strategic guidance during execution</li>
+            </ul>
+            
+            <h3>Results</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li>Successfully entered 3 West African markets</li>
+                <li>Achieved 40% revenue growth within 18 months</li>
+                <li>Established local partnerships in key markets</li>
+                <li>Developed sustainable competitive advantages</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="project2" class="project-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Financial Restructuring - African Agriculture Group</h2>
+            <p><strong>Sector:</strong> Agriculture & Agribusiness</p>
+            <p><strong>Duration:</strong> 12 months</p>
+            <p><strong>Objective:</strong> Restructure finances and optimize costs across operations.</p>
+            
+            <h3>Challenge</h3>
+            <p>The organization faced declining profitability due to operational inefficiencies, inflated overhead costs, and misaligned financial management practices across divisions.</p>
+            
+            <h3>Our Approach</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li>Conducted comprehensive financial and operational audit</li>
+                <li>Identified cost reduction opportunities across all departments</li>
+                <li>Implemented new financial management systems and processes</li>
+                <li>Restructured organizational alignment with cost centers</li>
+                <li>Established ongoing performance monitoring and reporting</li>
+            </ul>
+            
+            <h3>Results</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li>Achieved 25% operational cost reduction</li>
+                <li>Improved financial reporting and controls</li>
+                <li>Enhanced profitability and cash flow management</li>
+                <li>Established sustainable cost management practices</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="project3" class="project-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Operations Optimization - Nigeria Manufacturing Corp</h2>
+            <p><strong>Sector:</strong> Manufacturing</p>
+            <p><strong>Duration:</strong> 9 months</p>
+            <p><strong>Objective:</strong> Optimize manufacturing and supply chain operations.</p>
+            
+            <h3>Challenge</h3>
+            <p>Operational bottlenecks, inefficient processes, and supply chain disruptions were limiting production capacity and increasing costs significantly.</p>
+            
+            <h3>Our Approach</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li>Mapped and analyzed all manufacturing processes</li>
+                <li>Implemented lean manufacturing principles</li>
+                <li>Optimized supply chain and inventory management</li>
+                <li>Enhanced quality control systems</li>
+                <li>Trained teams on new processes and systems</li>
+            </ul>
+            
+            <h3>Results</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li>35% improvement in operational efficiency</li>
+                <li>$2.5M in cost savings achieved</li>
+                <li>Increased production capacity by 50%</li>
+                <li>Improved product quality and customer satisfaction</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="project4" class="project-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Digital Transformation - Fintech Innovations Ltd</h2>
+            <p><strong>Sector:</strong> Financial Technology</p>
+            <p><strong>Duration:</strong> 10 months</p>
+            <p><strong>Objective:</strong> Drive comprehensive digital transformation across the organization.</p>
+            
+            <h3>Challenge</h3>
+            <p>Legacy systems, manual processes, and limited digital capabilities were hindering scalability and competitiveness in the rapidly evolving fintech landscape.</p>
+            
+            <h3>Our Approach</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li>Assessed current technology and business process maturity</li>
+                <li>Developed digital transformation roadmap</li>
+                <li>Implemented modern technology platforms and tools</li>
+                <li>Automated key business processes</li>
+                <li>Change management and staff training programs</li>
+            </ul>
+            
+            <h3>Results</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li>70% of processes automated</li>
+                <li>Faster time-to-market for new products</li>
+                <li>Improved customer experience and satisfaction</li>
+                <li>Enhanced data-driven decision making capabilities</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ApexBridge Consulting Group</h4>
+                    <p>Empowering businesses. Building possibilities.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                        <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#strategy">Business Strategy</a></li>
+                        <li><a href="services.html#financial">Financial Consultancy</a></li>
+                        <li><a href="services.html#hr">Human Resources</a></li>
+                        <li><a href="services.html#digital">Digital Transformation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Suite 204, Meridian Business Centre<br>Central Business District<br>Abuja, Nigeria</p>
+                    <p><strong>Tel:</strong> +234 800 000 0000<br><strong>Email:</strong> info@apexbridge.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ApexBridge Consulting Group. All rights reserved.</p>
+                <p><small>This website is a professional demonstration. All company information and content are fictional for portfolio purposes.</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/234800000000?text=Hello%20ApexBridge%2C%20I%20would%20like%20to%20request%20a%20consultation" class="whatsapp-button" target="_blank" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.782 1.14l-.046.028-4.774.794.404 4.776.022.045a9.864 9.864 0 001.476 3.635 9.774 9.774 0 003.736 2.491c1.368.615 2.846.75 4.248.317l.046-.013 4.802-.798-.397-4.779-.025-.045a9.93 9.93 0 00-.95-3.517 9.867 9.867 0 00-3.735-3.476c-1.369-.687-2.823-.922-4.377-.627z"></path>
+        </svg>
+    </a>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Filter projects by category
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Modal functionality
+        const viewProjectBtns = document.querySelectorAll('.view-project');
+        const closeModals = document.querySelectorAll('.close-modal');
+
+        viewProjectBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const projectId = btn.dataset.project;
+                document.getElementById(projectId).style.display = 'block';
+            });
+        });
+
+        closeModals.forEach(closeBtn => {
+            closeBtn.addEventListener('click', () => {
+                closeBtn.parentElement.parentElement.style.display = 'none';
+            });
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('project-modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+

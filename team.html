@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our Team - Meet the expert consultants and leaders at ApexBridge Consulting Group.">
+    <title>Our Team - ApexBridge Consulting Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .team-hero {
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .team-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .team-member {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .member-image {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 1.5rem;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 4rem;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(16, 42, 67, 0.15);
+        }
+
+        .member-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+            font-size: 1.3rem;
+        }
+
+        .member-role {
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-bio {
+            color: var(--text-grey);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+
+        .member-expertise {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .expertise-tag {
+            background: var(--bg-light-grey);
+            color: var(--primary-dark);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .member-contact {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .member-contact a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .member-contact a:hover {
+            color: var(--accent-gold);
+        }
+
+        .leadership-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-dark);
+            font-size: 2rem;
+            margin: 3rem 0 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-gold);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .team-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--bg-light-grey);
+            border-radius: 12px;
+        }
+
+        .value-item {
+            text-align: center;
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 2rem;
+        }
+
+        .value-item h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item p {
+            color: var(--text-grey);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .team-hero {
+                padding: 4rem 0;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .member-image {
+                width: 150px;
+                height: 150px;
+                margin: 0 auto 1rem;
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .team-values {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><img src="assets/images/image-59e16880136442aa.png" alt="ApexBridge Logo" class="logo-image"></div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="team.html" class="nav-link active">Our Team</a>
+                    <a href="insights.html" class="nav-link">Insights</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+                
+                <div class="cta-button">
+                    <a href="contact.html#consultation" class="btn btn-primary">Request a Consultation</a>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="team.html" class="mobile-nav-link">Our Team</a>
+        <a href="insights.html" class="mobile-nav-link">Insights</a>
+        <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+        <a href="contact.html#consultation" class="btn btn-primary" style="margin-top: 1rem;">Request a Consultation</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="team-hero">
+        <div class="container">
+            <h1>Our Expert Team</h1>
+            <p>Experienced consultants dedicated to delivering exceptional results</p>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="leadership-section">
+        <div class="container">
+            <!-- Team Photo -->
+            <div style="margin-bottom: 4rem; overflow: hidden; border-radius: 15px; box-shadow: 0 10px 40px rgba(16, 42, 67, 0.2);">
+                <img src="assets/images/image-78aa541afaf7238c.png" alt="ApexBridge Executive Team" style="width: 100%; height: auto; display: block;">
+            </div>
+            
+            <div class="section-title">Executive Leadership</div>
+            
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-member">
+                    <div class="member-image">👔</div>
+                    <div class="member-info">
+                        <h3>Dr. Chukwuma Okafor</h3>
+                        <div class="member-role">Chief Executive Officer & Founder</div>
+                        <p class="member-bio">Dr. Okafor brings 20+ years of management consulting experience across Africa. PhD in Business Administration, he has led strategic transformations for Fortune 500 companies and regional leaders.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Strategy</span>
+                            <span class="expertise-tag">Leadership</span>
+                            <span class="expertise-tag">Operations</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="#" title="Email">✉</a>
+                            <a href="#" title="LinkedIn">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-member">
+                    <div class="member-image">💼</div>
+                    <div class="member-info">
+                        <h3>Zainab Aliyu</h3>
+                        <div class="member-role">Director, Financial Advisory</div>
+                        <p class="member-bio">Zainab is a Chartered Accountant with 15 years in corporate finance and financial restructuring. She specializes in mergers & acquisitions, capital optimization, and financial transformation strategies.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Finance</span>
+                            <span class="expertise-tag">M&A</span>
+                            <span class="expertise-tag">Risk Management</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="#" title="Email">✉</a>
+                            <a href="#" title="LinkedIn">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-member">
+                    <div class="member-image">🎯</div>
+                    <div class="member-info">
+                        <h3>Ahmed Hassan</h3>
+                        <div class="member-role">Director, Operations & Digital Transformation</div>
+                        <p class="member-bio">Ahmed leads operational excellence and digital transformation initiatives. With 16 years in process optimization and IT implementation, he has delivered significant efficiency improvements across industries.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Operations</span>
+                            <span class="expertise-tag">Digital</span>
+                            <span class="expertise-tag">Process Improvement</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="#" title="Email">✉</a>
+                            <a href="#" title="LinkedIn">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="team-member">
+                    <div class="member-image">👩‍💼</div>
+                    <div class="member-info">
+                        <h3>Dr. Oluwakemi Adeyemi</h3>
+                        <div class="member-role">Director, Human Capital Management</div>
+                        <p class="member-bio">Dr. Adeyemi is an organizational psychologist and HR strategist with 14 years in talent management and organizational development. She specializes in building high-performance cultures and leadership development.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">HR Strategy</span>
+                            <span class="expertise-tag">Talent</span>
+                            <span class="expertise-tag">OD</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="#" title="Email">✉</a>
+                            <a href="#" title="LinkedIn">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 5 -->
+                <div class="team-member">
+                    <div class="member-image">🏆</div>
+                    <div class="member-info">
+                        <h3>Chisom Nwosu</h3>
+                        <div class="member-role">Director, Research & Business Development</div>
+                        <p class="member-bio">Chisom is a business strategist and researcher with 12 years in market analysis and business development. She leads our R&D initiatives and new business opportunity identification for clients.</p>
+                        <div class="member-expertise">
+                            <span class="expertise-tag">Market Research</span>
+                            <span class="expertise-tag">Strategy</span>
+                            <span class="expertise-tag">Business Dev</span>
+                        </div>
+                        <div class="member-contact">
+                            <a href="#" title="Email">✉</a>
+                            <a href="#" title="LinkedIn">in</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Culture & Values -->
+    <section>
+        <div class="container">
+            <div class="section-title">Our Team Values</div>
+            
+            <div class="team-values">
+                <div class="value-item">
+                    <div class="value-icon">🤝</div>
+                    <h4>Excellence</h4>
+                    <p>We are committed to delivering superior results and maintaining the highest standards in all our engagements.</p>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-icon">💡</div>
+                    <h4>Innovation</h4>
+                    <p>We embrace creative thinking and innovative solutions to address complex business challenges effectively.</p>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-icon">🎯</div>
+                    <h4>Integrity</h4>
+                    <p>We conduct business with unwavering honesty, transparency, and ethical standards in all client relationships.</p>
+                </div>
+                
+                <div class="value-item">
+                    <div class="value-icon">🌍</div>
+                    <h4>Impact</h4>
+                    <p>We are passionate about creating meaningful, lasting positive change in the organizations and communities we serve.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ApexBridge Consulting Group</h4>
+                    <p>Empowering businesses. Building possibilities.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                        <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#strategy">Business Strategy</a></li>
+                        <li><a href="services.html#financial">Financial Consultancy</a></li>
+                        <li><a href="services.html#hr">Human Resources</a></li>
+                        <li><a href="services.html#digital">Digital Transformation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Suite 204, Meridian Business Centre<br>Central Business District<br>Abuja, Nigeria</p>
+                    <p><strong>Tel:</strong> +234 800 000 0000<br><strong>Email:</strong> info@apexbridge.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ApexBridge Consulting Group. All rights reserved.</p>
+                <p><small>This website is a professional demonstration. All company information and content are fictional for portfolio purposes.</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/234800000000?text=Hello%20ApexBridge%2C%20I%20would%20like%20to%20request%20a%20consultation" class="whatsapp-button" target="_blank" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.782 1.14l-.046.028-4.774.794.404 4.776.022.045a9.864 9.864 0 001.476 3.635 9.774 9.774 0 003.736 2.491c1.368.615 2.846.75 4.248.317l.046-.013 4.802-.798-.397-4.779-.025-.045a9.93 9.93 0 00-.95-3.517 9.867 9.867 0 00-3.735-3.476c-1.369-.687-2.823-.922-4.377-.627z"></path>
+        </svg>
+    </a>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+

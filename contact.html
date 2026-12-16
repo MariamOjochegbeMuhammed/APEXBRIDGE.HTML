@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Us - ApexBridge Consulting Group. Get in touch with our team for consultancy services and inquiries.">
+    <title>Contact Us - ApexBridge Consulting Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, #102A43, #1F4E79);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: var(--bg-light-grey);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-label {
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-value {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .contact-value a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--accent-gold);
+        }
+
+        .office-hours {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-gold);
+            margin-top: 1.5rem;
+        }
+
+        .office-hours h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--text-grey);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(16, 42, 67, 0.1);
+        }
+
+        .contact-form h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #E8ECEF;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-dark);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-submit {
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+            width: 100%;
+        }
+
+        .form-submit:hover {
+            background: var(--primary-light);
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #D4EDDA;
+            color: #155724;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #F8D7DA;
+            color: #721C24;
+            display: block;
+        }
+
+        .consultation-section {
+            background: var(--bg-light-grey);
+            padding: 3rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .consultation-section h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .consultation-section p {
+            color: var(--text-grey);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .consultation-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(16, 42, 67, 0.1);
+        }
+
+        .consultation-form h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .map-section {
+            margin: 3rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(16, 42, 67, 0.1);
+            height: 400px;
+            background: linear-gradient(135deg, #F4F6F8, #E8ECEF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #687385;
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero {
+                padding: 4rem 0;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .map-section {
+                height: 300px;
+            }
+
+            .consultation-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><img src="assets/images/image-59e16880136442aa.png" alt="ApexBridge Logo" class="logo-image"></div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="projects.html" class="nav-link">Projects</a>
+                    <a href="team.html" class="nav-link">Our Team</a>
+                    <a href="insights.html" class="nav-link">Insights</a>
+                    <a href="contact.html" class="nav-link active">Contact Us</a>
+                </nav>
+                
+                <div class="cta-button">
+                    <a href="contact.html#consultation" class="btn btn-primary">Request a Consultation</a>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="team.html" class="mobile-nav-link">Our Team</a>
+        <a href="insights.html" class="mobile-nav-link">Insights</a>
+        <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+        <a href="contact.html#consultation" class="btn btn-primary" style="margin-top: 1rem;">Request a Consultation</a>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Get in Touch</h1>
+            <p>We'd love to hear from you. Reach out to discuss how we can help your organization thrive.</p>
+        </div>
+    </section>
+
+    <!-- Contact Information & Form -->
+    <section>
+        <div class="container">
+            <div class="contact-container">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-label">Office Address</div>
+                        <div class="contact-value">
+                            Suite 204, Meridian Business Centre<br>
+                            Central Business District<br>
+                            Abuja, Nigeria
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-label">Telephone</div>
+                        <div class="contact-value">
+                            <a href="tel:+234800000000">+234 (800) 000-0000</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">
+                            <a href="mailto:info@apexbridge.example">info@apexbridge.example</a><br>
+                            <a href="mailto:consultation@apexbridge.example">consultation@apexbridge.example</a>
+                        </div>
+                    </div>
+
+                    <div class="office-hours">
+                        <h4>Office Hours</h4>
+                        <div class="hours-row">
+                            <span>Monday - Friday</span>
+                            <strong>9:00 AM - 6:00 PM</strong>
+                        </div>
+                        <div class="hours-row">
+                            <span>Saturday</span>
+                            <strong>10:00 AM - 3:00 PM</strong>
+                        </div>
+                        <div class="hours-row">
+                            <span>Sunday</span>
+                            <strong>Closed</strong>
+                        </div>
+                    </div>
+
+                    <div class="contact-item" style="margin-top: 2rem;">
+                        <div class="contact-label">Follow Us</div>
+                        <div class="social-links">
+                            <a href="#" class="social-icon" aria-label="LinkedIn" title="LinkedIn">in</a>
+                            <a href="#" class="social-icon" aria-label="Twitter" title="Twitter">𝕏</a>
+                            <a href="#" class="social-icon" aria-label="Facebook" title="Facebook">f</a>
+                            <a href="#" class="social-icon" aria-label="Instagram" title="Instagram">📷</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form onsubmit="handleContactForm(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="company">Company Name *</label>
+                                <input type="text" id="company" name="company" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">Send Message</button>
+                        <div class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div>📍 Abuja, Nigeria - Meridian Business Centre, CBD</div>
+    </section>
+
+    <!-- Consultation Request Section -->
+    <section class="consultation-section" id="consultation">
+        <div class="container">
+            <h2>Request a Professional Consultation</h2>
+            <p>Schedule a meeting with our expert consultants to discuss your organization's specific needs and explore how ApexBridge can help drive your business forward.</p>
+            
+            <form class="consultation-form" onsubmit="handleConsultationForm(event)">
+                <h3>Schedule Your Consultation</h3>
+                
+                <div class="form-group">
+                    <label for="consult-name">Your Name *</label>
+                    <input type="text" id="consult-name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="consult-email">Email Address *</label>
+                    <input type="email" id="consult-email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="consult-phone">Phone Number *</label>
+                    <input type="tel" id="consult-phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="consult-company">Company Name *</label>
+                    <input type="text" id="consult-company" name="company" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="consult-service">Service Interest *</label>
+                    <select id="consult-service" name="service" required>
+                        <option value="">Select a service</option>
+                        <option value="strategy">Business Strategy and Advisory</option>
+                        <option value="financial">Financial Consultancy</option>
+                        <option value="hr">Human Resource Management</option>
+                        <option value="project">Project Management Consultancy</option>
+                        <option value="digital">Digital Transformation</option>
+                        <option value="research">Research and Business Development</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="consult-message">Brief Description of Your Needs *</label>
+                    <textarea id="consult-message" name="message" required placeholder="Tell us about your business challenges and objectives..."></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">Request Consultation</button>
+                <div class="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ApexBridge Consulting Group</h4>
+                    <p>Empowering businesses. Building possibilities.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                        <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#strategy">Business Strategy</a></li>
+                        <li><a href="services.html#financial">Financial Consultancy</a></li>
+                        <li><a href="services.html#hr">Human Resources</a></li>
+                        <li><a href="services.html#digital">Digital Transformation</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Suite 204, Meridian Business Centre<br>Central Business District<br>Abuja, Nigeria</p>
+                    <p><strong>Tel:</strong> +234 800 000 0000<br><strong>Email:</strong> info@apexbridge.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ApexBridge Consulting Group. All rights reserved.</p>
+                <p><small>This website is a professional demonstration. All company information and content are fictional for portfolio purposes.</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/234800000000?text=Hello%20ApexBridge%2C%20I%20would%20like%20to%20request%20a%20consultation" class="whatsapp-button" target="_blank" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.782 1.14l-.046.028-4.774.794.404 4.776.022.045a9.864 9.864 0 001.476 3.635 9.774 9.774 0 003.736 2.491c1.368.615 2.846.75 4.248.317l.046-.013 4.802-.798-.397-4.779-.025-.045a9.93 9.93 0 00-.95-3.517 9.867 9.867 0 00-3.735-3.476c-1.369-.687-2.823-.922-4.377-.627z"></path>
+        </svg>
+    </a>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        function handleContactForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const messageDiv = form.querySelector('.form-message');
+            
+            const name = form.querySelector('#name').value;
+            const email = form.querySelector('#email').value;
+            
+            if (!email.includes('@')) {
+                messageDiv.textContent = 'Please enter a valid email address.';
+                messageDiv.className = 'form-message error';
+                return;
+            }
+            
+            messageDiv.textContent = `Thank you, ${name}! Your message has been sent successfully. We will respond to you shortly.`;
+            messageDiv.className = 'form-message success';
+            form.reset();
+            
+            setTimeout(() => {
+                messageDiv.className = 'form-message';
+            }, 5000);
+        }
+
+        function handleConsultationForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const messageDiv = form.querySelector('.form-message');
+            
+            const name = form.querySelector('#consult-name').value;
+            const service = form.querySelector('#consult-service').value;
+            
+            messageDiv.textContent = `Thank you, ${name}! Your consultation request has been received. Our team will contact you within 24 hours to schedule your meeting.`;
+            messageDiv.className = 'form-message success';
+            form.reset();
+            
+            setTimeout(() => {
+                messageDiv.className = 'form-message';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
+
